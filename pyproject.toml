@@ -1,6 +1,6 @@
 [project]
 name = "atomic-pair-language"
-version = "0.1.0"
+version = "0.2.0"
 description = "A custom atomic-pair-based programming language and interpreter"
 readme = "README.md"
 authors = [
@@ -19,6 +19,9 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[project.scripts]
+apl = "atomic_pair_language.cli:main"
 
 [tool.ruff]
 line-length = 100
