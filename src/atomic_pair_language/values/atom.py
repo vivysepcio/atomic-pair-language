@@ -2,29 +2,29 @@ from .base import Value
 
 
 class Atom(Value):
-    def __init__(self, number: float):
-        self._number = number
+    def __init__(self, value: str):
+        self.value = value
+
+    def number(self) -> float:
+        return float(self.value)
 
     def __str__(self) -> str:
-        return str(self._number)
-
-    def sum(self) -> float:
-        return self._number
-
-    def max(self) -> float:
-        return self._number
-
-    def min(self) -> float:
-        return self._number
+        return self.value
 
     def length(self) -> int:
         return 1
 
-    def average(self) -> float:
-        return self._number
+    def calc(self) -> float:
+        return self.number()
 
-    def min_dev_average(self, average: float) -> float:
-        return abs(self._number - average)
+    def replace_var(self, var_name: str, var_value: str) -> "Atom":
+        if self.value == var_name:
+            return Atom(var_value)
 
-    def max_dev_average(self, average: float) -> float:
-        return abs(self._number - average)
+        return Atom(self.value)
+
+    def contains_func_call(self, current_func_scope: dict) -> None:
+        return None
+
+    def replace_func(self, func, value) -> "Atom":
+        return Atom(self.value)

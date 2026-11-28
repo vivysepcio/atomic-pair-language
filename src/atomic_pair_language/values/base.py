@@ -3,15 +3,7 @@ from abc import ABC, abstractmethod
 
 class Value(ABC):
     @abstractmethod
-    def sum(self) -> float:
-        pass
-
-    @abstractmethod
-    def max(self) -> float:
-        pass
-
-    @abstractmethod
-    def min(self) -> float:
+    def calc(self) -> float:
         pass
 
     @abstractmethod
@@ -19,13 +11,13 @@ class Value(ABC):
         pass
 
     @abstractmethod
-    def average(self) -> float:
+    def replace_var(self, var_name: str, var_value: str) -> "Value":
         pass
 
     @abstractmethod
-    def min_dev_average(self, average: float) -> float:
+    def contains_func_call(self, current_func_scope: dict) -> "Value | None":
         pass
 
     @abstractmethod
-    def max_dev_average(self, average: float) -> float:
+    def replace_func(self, func, value) -> "Value":
         pass
