@@ -1,30 +1,30 @@
-from Value import Value
+from .base import Value
 
 
 class Atom(Value):
     def __init__(self, number: float):
-        self.__number = number
+        self._number = number
 
     def __str__(self) -> str:
-        return str(self.__number)
+        return str(self._number)
 
     def sum(self) -> float:
-        return self.__number
+        return self._number
 
     def max(self) -> float:
-        return self.__number
+        return self._number
 
     def min(self) -> float:
-        return self.__number
+        return self._number
 
-    def lenght(self) -> int:
+    def length(self) -> int:
         return 1
 
     def average(self) -> float:
-        return self.__number
+        return self._number
 
     def min_dev_average(self, average: float) -> float:
-        return abs(self.__number - average)
+        return abs(self._number - average)
 
     def max_dev_average(self, average: float) -> float:
-        return abs(self.__number - average)
+        return abs(self._number - average)
